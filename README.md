@@ -50,3 +50,29 @@ pip install -r requirements.txt
 
 # 3. Run the app
 python app.py
+```
+## 📸 Screenshots
+
+### 1. Student Setup & Voiceprint Enrollment
+<p align="center">
+  <img src="assets/11.png" width="49%" alt="Student Setup" />
+  <img src="assets/12.png" width="49%" alt="Voiceprint Enrolled & Profile Locked" />
+</p>
+
+### 2. Parent Home & Caller Audio Check
+<p align="center">
+  <img src="assets/13.png" width="49%" alt="Parent Home & Caller Check" />
+  <img src="assets/14.png" width="49%" alt="Recording Caller Audio" />
+</p>
+
+### 3. Genuine Voice Passed + Memory Challenge
+<p align="center">
+  <img src="assets/15.png" width="49%" alt="Genuine Human Voice Detected" />
+  <img src="assets/16.png" width="49%" alt="Identity Confirmed via Memory Question" />
+</p>
+
+### 4. AI Voice Clone Flagged (High Scam Risk)
+<p align="center">
+  <img src="assets/17.png" width="49%" alt="AI Voice Clone Detected (94%)" />
+  <img src="assets/18.png" width="49%" alt="Memory Challenge & Warden Contact" />
+</p>
