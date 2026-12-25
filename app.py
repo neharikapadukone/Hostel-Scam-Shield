@@ -223,6 +223,16 @@ header {visibility: hidden;}
     color: #FDFBF7 !important;
 }
 
+.verdict-danger {
+    background: #A62626;
+    color: #FDFBF7 !important;
+    border-left: 6px solid #721313;
+    border-radius: 12px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 6px 18px rgba(166, 38, 38, 0.22);
+}
+
 /* Dial warden button */
 a.dial-warden-btn {
     display: block;
@@ -883,7 +893,7 @@ Genuine Human Voice Detected
 
                 if st.session_state.memory_status == "failed":
                     st.markdown(f"""
-<div class="verdict-terracotta" style="margin-top:0.8rem;">
+<div class="verdict-danger" style="margin-top:0.8rem;">
 <b>HANG UP IMMEDIATELY:</b> Do not transfer money. Call {curr_student} or the hostel warden on a saved number.
 </div>
 """, unsafe_allow_html=True)
