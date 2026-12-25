@@ -457,17 +457,13 @@ logo_src = get_base64_image(LOGO_PATH)
 logo_html = f'<img src="{logo_src}" class="ed-logo" alt="Hostel Scam Shield Logo" />' if logo_src else ""
 
 st.markdown(f"""
-<div class="ed-masthead">
+<div class="ed-masthead" style="justify-content: center;">
 <div class="ed-brand-wrap">
 {logo_html}
 <div>
 <div class="ed-brand">Hostel Scam Shield</div>
 <div class="ed-sub">A familiar voice is not proof. Build your family's second line of defence.</div>
 </div>
-</div>
-<div style="text-align:right;">
-<div class="ed-kicker" style="margin:0;">DETECTIF.AI • ALETHEIA + EIDOS</div>
-<div style="font-size:0.78rem; color:#6E655F;">Private by design • For your family only</div>
 </div>
 </div>
 """, unsafe_allow_html=True)
