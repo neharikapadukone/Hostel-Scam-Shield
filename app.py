@@ -411,6 +411,28 @@ input:focus, textarea:focus {
     transform: scale(1.04) rotate(-1.5deg);
     box-shadow: 0 8px 20px rgba(154, 63, 41, 0.14);
 }
+
+/* Force text boxes to stay white with dark text (even on focus or browser autofill) */
+div[data-baseweb="input"] input,
+div[data-baseweb="textarea"] textarea,
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    background-color: #FFFFFF !important;
+    color: #231F1D !important;
+    -webkit-text-fill-color: #231F1D !important;
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    border-radius: 8px !important;
+}
+
+/* Remove the terracotta focus border change if you don't want it */
+div[data-baseweb="input"]:focus-within,
+div[data-baseweb="textarea"]:focus-within {
+    border-color: #7D746D !important;
+    box-shadow: none !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
