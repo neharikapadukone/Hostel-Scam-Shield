@@ -337,28 +337,71 @@ label, .stTextInput label, .stTextArea label, .stAudioInput label, .stFileUpload
     background-color: #EFE6DA !important;
     border-radius: 12px !important;
 }
+
 [data-testid="stAudioInput"] > div {
     border: 1px solid #DFD2C3 !important;
+    position: relative !important;
+    overflow: hidden !important;
 }
+
 [data-testid="stAudioInput"] span,
 [data-testid="stAudioInput"] p,
 [data-testid="stAudioInput"] [data-testid="stAudioInputWaveTimeDisplay"] {
     background-color: transparent !important;
     color: #231F1D !important;
 }
+
 [data-testid="stAudioInput"] button {
     background-color: transparent !important;
     color: #231F1D !important;
     border: none !important;
 }
+
 [data-testid="stAudioInput"] button svg {
     fill: #231F1D !important;
     color: #231F1D !important;
 }
+
 [data-testid="stAudioInput"] button:hover {
     background-color: rgba(154, 63, 41, 0.12) !important;
 }
 
+/* Smooth moving horizontal line along the bottom of the audio bar */
+@keyframes micSlide {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(300%);
+    }
+}
+
+/* Subtle idle line */
+[data-testid="stAudioInput"] > div::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 100%;
+    background: rgba(155, 66, 48, 0.18);
+    border-radius: 0 0 12px 12px;
+}
+
+/* Animated moving terracotta line when clicked/recording */
+[data-testid="stAudioInput"] > div:focus-within::before,
+[data-testid="stAudioInput"] > div:has(button[aria-label*="Stop"])::before,
+[data-testid="stAudioInput"] > div:has(button[aria-label*="stop"])::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    width: 35%;
+    background: linear-gradient(90deg, transparent, #9B4230, transparent);
+    animation: micSlide 1.6s ease-in-out infinite;
+    z-index: 2;
+}
 /* File uploader */
 [data-testid="stFileUploaderDropzone"] {
     background-color: #FDFBF7 !important;
