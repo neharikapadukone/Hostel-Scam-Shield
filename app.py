@@ -344,6 +344,12 @@ label, .stTextInput label, .stTextArea label {
     font-weight: 600 !important;
     border-radius: 12px !important;
 }
+
+div[data-baseweb="tab-list"] {
+    background-color: #EFE6DA !important;
+    padding: 8px !important;
+    border-radius: 12px !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
