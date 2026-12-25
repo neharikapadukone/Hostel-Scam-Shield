@@ -17,7 +17,7 @@ API_KEY = os.getenv("DETECTIF_API_KEY")
 HEADERS = {"Authorization": f"Bearer {API_KEY}"}
 BASE_URL = "https://platform.detectif.ai/v1"
 PROFILE_FILE = "profile.json"
-LOGO_PATH = "logo.jpeg"
+LOGO_PATH = "architecture.png"
 
 FALLBACK_QUESTIONS = [
     "What is our pet's nickname?",
