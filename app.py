@@ -300,6 +300,50 @@ a.dial-warden-btn:hover {
     border: 1px solid #E2DBD0 !important;
     border-radius: 10px !important;
 }
+
+/* Keep content centered with breathing room on all screens */
+.block-container {
+    max-width: 1120px !important;
+    padding: 2rem 2rem 3rem 2rem !important;
+}
+
+/* Make the two tabs look like clear, tap-friendly buttons */
+div[data-baseweb="tab-list"] {
+    gap: 10px;
+    border-bottom: 1px solid #E3DAD0;
+    padding-bottom: 6px;
+}
+
+button[data-baseweb="tab"] {
+    font-size: 1.02rem !important;
+    font-weight: 600 !important;
+    padding: 0.6rem 1.2rem !important;
+    border-radius: 10px !important;
+    background-color: transparent !important;
+    border: 1px solid transparent !important;
+    transition: all 0.2s ease;
+}
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    background-color: #EFE6DA !important;
+    border-color: #DFD2C3 !important;
+    color: #231F1D !important;
+}
+
+/* Larger, clearer input labels for parents */
+label, .stTextInput label, .stTextArea label {
+    font-size: 0.96rem !important;
+    font-weight: 600 !important;
+    color: #231F1D !important;
+}
+
+/* Taller, softer, easier-to-tap buttons */
+.stButton > button {
+    min-height: 48px !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    border-radius: 12px !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
