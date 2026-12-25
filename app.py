@@ -395,6 +395,22 @@ input:focus, textarea:focus {
     border-color: #9A3F29 !important;
     box-shadow: 0 0 0 3px rgba(154, 63, 41, 0.12) !important;
 }
+
+/* 1. Subtle warm paper texture over the cream background */
+.stApp {
+    background-image: radial-gradient(rgba(154, 63, 41, 0.04) 1px, transparent 0);
+    background-size: 24px 24px;
+}
+
+/* 2. Gentle "porch light" glow on the house logo when hovered */
+.ed-logo {
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.ed-logo:hover {
+    transform: scale(1.04) rotate(-1.5deg);
+    box-shadow: 0 8px 20px rgba(154, 63, 41, 0.14);
+}
 </style>
 """, unsafe_allow_html=True)
 
