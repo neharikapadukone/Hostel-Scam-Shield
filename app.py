@@ -33,7 +33,6 @@ def get_base64_image(image_path: str) -> str:
             return f"data:image/jpeg;base64,{b64_data}"
     return ""
 
-
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
@@ -60,18 +59,39 @@ h1, h2, h3, .serif-heading, .serif-display, .quote-serif {
 footer {visibility: hidden;}
 header {visibility: hidden;}
 
+/* Warm cream background with subtle stationery dot texture */
 .stApp {
     background-color: #F7F3EB !important;
+    background-image: radial-gradient(rgba(154, 63, 41, 0.04) 1px, transparent 0);
+    background-size: 24px 24px;
 }
 
+/* Keep content centered with breathing room on all screens */
 .block-container {
-    max-width: 1240px !important;
-    padding: 1.6rem 2.6rem 3.5rem 2.6rem !important;
+    max-width: 1120px !important;
+    padding: 2rem 2rem 3.5rem 2rem !important;
 }
 
+/* Calm fade-up entrance */
+@keyframes softFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ed-masthead, div[data-testid="stHorizontalBlock"] {
+    animation: softFadeUp 0.5s ease-out both;
+}
+
+/* Masthead / Header */
 .ed-masthead {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
@@ -90,6 +110,11 @@ header {visibility: hidden;}
     object-fit: cover;
     border-radius: 14px;
     border: 1px solid #E2DBD0;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.ed-logo:hover {
+    transform: scale(1.04) rotate(-1.5deg);
+    box-shadow: 0 8px 20px rgba(154, 63, 41, 0.14);
 }
 .ed-brand {
     font-family: 'Playfair Display', Georgia, serif !important;
@@ -121,6 +146,7 @@ header {visibility: hidden;}
     line-height: 1.5;
 }
 
+/* Cards */
 .ed-card {
     background: #FDFBF7;
     border: 1px solid #E2DBD0;
@@ -151,6 +177,7 @@ header {visibility: hidden;}
     margin-bottom: 1rem;
 }
 
+/* Status pills */
 .protected-pill {
     display: inline-flex;
     align-items: center;
@@ -176,28 +203,26 @@ header {visibility: hidden;}
     border-radius: 999px;
 }
 
-.verdict-terracotta {
-    background: #9B4230;
-    color: #FDFBF7 !important;
-    border-radius: 12px;
-    padding: 1.45rem 1.6rem;
-    margin-bottom: 1rem;
-}
-.verdict-sage {
-    background: #3C6E52;
-    color: #FDFBF7 !important;
-    border-radius: 12px;
-    padding: 1.45rem 1.6rem;
-    margin-bottom: 1rem;
-}
+/* Verdict banners with crisp white headings */
+.verdict-terracotta,
+.verdict-sage,
 .verdict-amber {
-    background: #9A5B25;
     color: #FDFBF7 !important;
     border-radius: 12px;
     padding: 1.45rem 1.6rem;
     margin-bottom: 1rem;
+}
+.verdict-terracotta { background: #9B4230; }
+.verdict-sage { background: #3C6E52; }
+.verdict-amber { background: #9A5B25; }
+
+.verdict-terracotta h1, .verdict-terracotta h2, .verdict-terracotta h3,
+.verdict-sage h1, .verdict-sage h2, .verdict-sage h3,
+.verdict-amber h1, .verdict-amber h2, .verdict-amber h3 {
+    color: #FDFBF7 !important;
 }
 
+/* Dial warden button */
 a.dial-warden-btn {
     display: block;
     width: 100%;
@@ -214,9 +239,19 @@ a.dial-warden-btn:hover {
     background-color: #2E5740;
 }
 
-.stTextInput > div > div > input {
-    background-color: #FDFBF7 !important;
+/* Text inputs locked to crisp white (even on focus or browser autofill) */
+.stTextInput > div > div > input,
+div[data-baseweb="input"] input,
+div[data-baseweb="textarea"] textarea,
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+    background-color: #FFFFFF !important;
     color: #231F1D !important;
+    -webkit-text-fill-color: #231F1D !important;
+    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
+    box-shadow: 0 0 0 1000px #FFFFFF inset !important;
     border: 1px solid #D8CFC2 !important;
     border-radius: 8px !important;
     padding: 0.65rem 0.9rem !important;
@@ -225,51 +260,61 @@ a.dial-warden-btn:hover {
 .stTextInput > div > div > input::placeholder {
     color: #9A9088 !important;
 }
-.stTextInput > div > div > input:focus {
-    border-color: #9B4230 !important;
-    box-shadow: 0 0 0 1px #9B4230 !important;
+div[data-baseweb="input"]:focus-within,
+div[data-baseweb="textarea"]:focus-within {
+    border-color: #7D746D !important;
+    box-shadow: none !important;
 }
-.stTextInput label, .stAudioInput label, .stFileUploader label {
+label, .stTextInput label, .stTextArea label, .stAudioInput label, .stFileUploader label {
     color: #231F1D !important;
-    font-size: 0.82rem !important;
+    font-size: 0.94rem !important;
     font-weight: 600 !important;
 }
 
+/* Primary buttons */
 .stButton > button {
     background-color: #9B4230 !important;
     color: #FDFBF7 !important;
     border: 1px solid #9B4230 !important;
-    border-radius: 8px !important;
+    border-radius: 10px !important;
     font-weight: 600 !important;
-    font-size: 0.92rem !important;
+    font-size: 0.98rem !important;
+    min-height: 48px !important;
     padding: 0.7rem 1.25rem !important;
-    transition: all 0.16s ease !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
 }
 .stButton > button:hover {
     background-color: #7D3324 !important;
     border-color: #7D3324 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(154, 63, 41, 0.18) !important;
+}
+.stButton > button:active {
+    transform: translateY(0);
 }
 .stButton > button p {
     color: #FDFBF7 !important;
 }
 
+/* Tabs */
 .stTabs [data-baseweb="tab-list"] {
     gap: 0.6rem;
     background-color: #EFE9DD !important;
     border: 1px solid #E2DBD0 !important;
-    border-radius: 10px !important;
-    padding: 0.35rem !important;
+    border-radius: 12px !important;
+    padding: 0.4rem !important;
     margin-bottom: 1.5rem;
 }
 .stTabs [data-baseweb="tab"] {
     background-color: transparent !important;
-    border-radius: 7px !important;
-    padding: 0.55rem 1.25rem !important;
+    border-radius: 8px !important;
+    padding: 0.6rem 1.25rem !important;
     border: none !important;
+    transition: all 0.2s ease;
 }
 .stTabs [data-baseweb="tab"] p {
     color: #6E655F !important;
-    font-size: 0.9rem !important;
+    font-size: 0.98rem !important;
     font-weight: 600 !important;
 }
 .stTabs [aria-selected="true"] {
@@ -284,6 +329,27 @@ a.dial-warden-btn:hover {
     display: none !important;
 }
 
+/* Warm cream audio recorder bar */
+[data-testid="stAudioInput"],
+[data-testid="stAudioInput"] > div,
+[data-testid="stAudioInput"] > div > div {
+    background-color: #EFE6DA !important;
+    border-radius: 12px !important;
+}
+[data-testid="stAudioInput"] > div {
+    border: 1px solid #DFD2C3 !important;
+}
+[data-testid="stAudioInput"] *,
+[data-testid="stAudioInput"] svg,
+[data-testid="stAudioInput"] button {
+    color: #231F1D !important;
+    fill: #231F1D !important;
+}
+[data-testid="stAudioInput"] button:hover {
+    background-color: rgba(154, 63, 41, 0.12) !important;
+}
+
+/* File uploader */
 [data-testid="stFileUploaderDropzone"] {
     background-color: #FDFBF7 !important;
     border: 1px dashed #C9BFB0 !important;
@@ -295,143 +361,11 @@ a.dial-warden-btn:hover {
     border: 1px solid #D8CFC2 !important;
 }
 
+/* Expanders */
 [data-testid="stExpander"] {
     background-color: #FDFBF7 !important;
     border: 1px solid #E2DBD0 !important;
     border-radius: 10px !important;
-}
-
-/* Keep content centered with breathing room on all screens */
-.block-container {
-    max-width: 1120px !important;
-    padding: 2rem 2rem 3rem 2rem !important;
-}
-
-/* Make the two tabs look like clear, tap-friendly buttons */
-div[data-baseweb="tab-list"] {
-    gap: 10px;
-    border-bottom: 1px solid #E3DAD0;
-    padding-bottom: 6px;
-}
-
-button[data-baseweb="tab"] {
-    font-size: 1.02rem !important;
-    font-weight: 600 !important;
-    padding: 0.6rem 1.2rem !important;
-    border-radius: 10px !important;
-    background-color: transparent !important;
-    border: 1px solid transparent !important;
-    transition: all 0.2s ease;
-}
-
-button[data-baseweb="tab"][aria-selected="true"] {
-    background-color: #EFE6DA !important;
-    border-color: #DFD2C3 !important;
-    color: #231F1D !important;
-}
-
-/* Larger, clearer input labels for parents */
-label, .stTextInput label, .stTextArea label {
-    font-size: 0.96rem !important;
-    font-weight: 600 !important;
-    color: #231F1D !important;
-}
-
-/* Taller, softer, easier-to-tap buttons */
-.stButton > button {
-    min-height: 48px !important;
-    font-size: 1rem !important;
-    font-weight: 600 !important;
-    border-radius: 12px !important;
-}
-
-div[data-baseweb="tab-list"] {
-    background-color: #EFE6DA !important;
-    padding: 8px !important;
-    border-radius: 12px !important;
-}
-
-button[data-baseweb="tab"][aria-selected="true"] {
-    background-color: #EFE6DA !important;
-    border-radius: 10px 10px 0 0 !important;
-}
-
-/* 1. Calm fade-up entrance for the main layout */
-@keyframes softFadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.ed-masthead, div[data-testid="stHorizontalBlock"] {
-    animation: softFadeUp 0.5s ease-out both;
-}
-
-/* 2. Gentle lift on buttons when hovered */
-.stButton > button {
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
-}
-
-.stButton > button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(154, 63, 41, 0.18) !important;
-}
-
-.stButton > button:active {
-    transform: translateY(0);
-}
-
-/* 3. Smooth terracotta focus glow on input boxes */
-input, textarea {
-    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
-}
-
-input:focus, textarea:focus {
-    border-color: #9A3F29 !important;
-    box-shadow: 0 0 0 3px rgba(154, 63, 41, 0.12) !important;
-}
-
-/* 1. Subtle warm paper texture over the cream background */
-.stApp {
-    background-image: radial-gradient(rgba(154, 63, 41, 0.04) 1px, transparent 0);
-    background-size: 24px 24px;
-}
-
-/* 2. Gentle "porch light" glow on the house logo when hovered */
-.ed-logo {
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.ed-logo:hover {
-    transform: scale(1.04) rotate(-1.5deg);
-    box-shadow: 0 8px 20px rgba(154, 63, 41, 0.14);
-}
-
-/* Force text boxes to stay white with dark text (even on focus or browser autofill) */
-div[data-baseweb="input"] input,
-div[data-baseweb="textarea"] textarea,
-input:-webkit-autofill,
-input:-webkit-autofill:hover,
-input:-webkit-autofill:focus,
-input:-webkit-autofill:active {
-    background-color: #FFFFFF !important;
-    color: #231F1D !important;
-    -webkit-text-fill-color: #231F1D !important;
-    -webkit-box-shadow: 0 0 0 1000px #FFFFFF inset !important;
-    box-shadow: 0 0 0 1000px #FFFFFF inset !important;
-    border-radius: 8px !important;
-}
-
-/* Remove the terracotta focus border change if you don't want it */
-div[data-baseweb="input"]:focus-within,
-div[data-baseweb="textarea"]:focus-within {
-    border-color: #7D746D !important;
-    box-shadow: none !important;
 }
 </style>
 """, unsafe_allow_html=True)
