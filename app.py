@@ -420,6 +420,17 @@ label, .stTextInput label, .stTextArea label, .stAudioInput label, .stFileUpload
     border: 1px solid #E2DBD0 !important;
     border-radius: 10px !important;
 }
+
+/* 1. Remove the beige background behind the "Verify Caller Voice" label */
+[data-testid="stAudioInput"] {
+    background-color: transparent !important;
+}
+
+/* 2. Make the "200MB per file • WAV, MP3, M4A" hint readable */
+[data-testid="stFileUploaderDropzone"] small,
+[data-testid="stFileUploaderDropzone"] span {
+    color: #6E655F !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
