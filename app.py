@@ -33,6 +33,7 @@ def get_base64_image(image_path: str) -> str:
             return f"data:image/jpeg;base64,{b64_data}"
     return ""
 
+
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
@@ -59,41 +60,13 @@ h1, h2, h3, .serif-heading, .serif-display, .quote-serif {
 footer {visibility: hidden;}
 header {visibility: hidden;}
 
-/* Warm cream audio recorder bar */
-[data-testid="stAudioInput"],
-[data-testid="stAudioInput"] > div,
-[data-testid="stAudioInput"] > div > div {
-    background-color: #EFE6DA !important;
-    border-radius: 12px !important;
+/* Warm cream background with subtle stationery dot texture */
+.stApp {
+    background-color: #F7F3EB !important;
+    background-image: radial-gradient(rgba(154, 63, 41, 0.04) 1px, transparent 0);
+    background-size: 24px 24px;
 }
 
-[data-testid="stAudioInput"] > div {
-    border: 1px solid #DFD2C3 !important;
-}
-
-/* Keep the timer text clean on the cream background (no dark pill behind it) */
-[data-testid="stAudioInput"] span,
-[data-testid="stAudioInput"] p,
-[data-testid="stAudioInput"] [data-testid="stAudioInputWaveTimeDisplay"] {
-    background-color: transparent !important;
-    color: #231F1D !important;
-}
-
-/* Clean, transparent button with dark espresso icon */
-[data-testid="stAudioInput"] button {
-    background-color: transparent !important;
-    color: #231F1D !important;
-    border: none !important;
-}
-
-[data-testid="stAudioInput"] button svg {
-    fill: #231F1D !important;
-    color: #231F1D !important;
-}
-
-[data-testid="stAudioInput"] button:hover {
-    background-color: rgba(154, 63, 41, 0.12) !important;
-}
 /* Keep content centered with breathing room on all screens */
 .block-container {
     max-width: 1120px !important;
@@ -367,11 +340,20 @@ label, .stTextInput label, .stTextArea label, .stAudioInput label, .stFileUpload
 [data-testid="stAudioInput"] > div {
     border: 1px solid #DFD2C3 !important;
 }
-[data-testid="stAudioInput"] *,
-[data-testid="stAudioInput"] svg,
-[data-testid="stAudioInput"] button {
+[data-testid="stAudioInput"] span,
+[data-testid="stAudioInput"] p,
+[data-testid="stAudioInput"] [data-testid="stAudioInputWaveTimeDisplay"] {
+    background-color: transparent !important;
     color: #231F1D !important;
+}
+[data-testid="stAudioInput"] button {
+    background-color: transparent !important;
+    color: #231F1D !important;
+    border: none !important;
+}
+[data-testid="stAudioInput"] button svg {
     fill: #231F1D !important;
+    color: #231F1D !important;
 }
 [data-testid="stAudioInput"] button:hover {
     background-color: rgba(154, 63, 41, 0.12) !important;
@@ -455,7 +437,7 @@ st.markdown(f"""
 if not API_KEY:
     st.markdown("""
 <div class="verdict-terracotta">
-<b>API Key Missing:</b> Run <code>export DETECTIF_API_KEY="your_key"</code> in your terminal before starting Streamlit.
+<b>Verification temporarily unavailable:</b> Please use your private memory prompts below to verify the caller.
 </div>
 """, unsafe_allow_html=True)
 
@@ -573,9 +555,6 @@ with tab1:
 <span style="font-size:0.85rem; opacity:0.92;">Biometric ID: {spk_id}</span>
 </div>
 """, unsafe_allow_html=True)
-
-                        with st.expander("Technical Enrollment Log"):
-                            st.json(data)
 
                     except Exception as e:
                         st.markdown(f"""
@@ -872,9 +851,3 @@ Contact Hostel Warden: {curr_warden}
 </a>
 </div>
 """, unsafe_allow_html=True)
-
-                with st.expander("Technical Audit Logs (For Judges)"):
-                    st.caption(f"Aletheia Request ID: {aletheia_res.get('request_id')} • Latency: {aletheia_res.get('latency_ms')} ms")
-                    st.json(aletheia_res)
-                    if eidos_res:
-                        st.json(eidos_res)
