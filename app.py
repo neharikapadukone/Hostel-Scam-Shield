@@ -59,13 +59,41 @@ h1, h2, h3, .serif-heading, .serif-display, .quote-serif {
 footer {visibility: hidden;}
 header {visibility: hidden;}
 
-/* Warm cream background with subtle stationery dot texture */
-.stApp {
-    background-color: #F7F3EB !important;
-    background-image: radial-gradient(rgba(154, 63, 41, 0.04) 1px, transparent 0);
-    background-size: 24px 24px;
+/* Warm cream audio recorder bar */
+[data-testid="stAudioInput"],
+[data-testid="stAudioInput"] > div,
+[data-testid="stAudioInput"] > div > div {
+    background-color: #EFE6DA !important;
+    border-radius: 12px !important;
 }
 
+[data-testid="stAudioInput"] > div {
+    border: 1px solid #DFD2C3 !important;
+}
+
+/* Keep the timer text clean on the cream background (no dark pill behind it) */
+[data-testid="stAudioInput"] span,
+[data-testid="stAudioInput"] p,
+[data-testid="stAudioInput"] [data-testid="stAudioInputWaveTimeDisplay"] {
+    background-color: transparent !important;
+    color: #231F1D !important;
+}
+
+/* Clean, transparent button with dark espresso icon */
+[data-testid="stAudioInput"] button {
+    background-color: transparent !important;
+    color: #231F1D !important;
+    border: none !important;
+}
+
+[data-testid="stAudioInput"] button svg {
+    fill: #231F1D !important;
+    color: #231F1D !important;
+}
+
+[data-testid="stAudioInput"] button:hover {
+    background-color: rgba(154, 63, 41, 0.12) !important;
+}
 /* Keep content centered with breathing room on all screens */
 .block-container {
     max-width: 1120px !important;
