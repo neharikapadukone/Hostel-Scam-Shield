@@ -355,6 +355,46 @@ button[data-baseweb="tab"][aria-selected="true"] {
     background-color: #EFE6DA !important;
     border-radius: 10px 10px 0 0 !important;
 }
+
+/* 1. Calm fade-up entrance for the main layout */
+@keyframes softFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ed-masthead, div[data-testid="stHorizontalBlock"] {
+    animation: softFadeUp 0.5s ease-out both;
+}
+
+/* 2. Gentle lift on buttons when hovered */
+.stButton > button {
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease !important;
+}
+
+.stButton > button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(154, 63, 41, 0.18) !important;
+}
+
+.stButton > button:active {
+    transform: translateY(0);
+}
+
+/* 3. Smooth terracotta focus glow on input boxes */
+input, textarea {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+input:focus, textarea:focus {
+    border-color: #9A3F29 !important;
+    box-shadow: 0 0 0 3px rgba(154, 63, 41, 0.12) !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
