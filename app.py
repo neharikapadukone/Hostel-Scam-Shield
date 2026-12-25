@@ -350,6 +350,11 @@ div[data-baseweb="tab-list"] {
     padding: 8px !important;
     border-radius: 12px !important;
 }
+
+button[data-baseweb="tab"][aria-selected="true"] {
+    background-color: #EFE6DA !important;
+    border-radius: 10px 10px 0 0 !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
